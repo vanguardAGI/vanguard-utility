@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: ${SERVICE_NAME:vanguard-utility}
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DB:vanguard_utility}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASS:root}
+
+logging:
+  config: classpath:logback-spring.xml
+  level:
+    com.vanguard.utility.app.MockServiceManager: debug
+    com.vanguard.utility.app.executor.MockServiceProvider: debug
+    com.vanguard.utility.app.infra.rpc.DubboGenericInvokeFactory: debug
+    com.vanguard.utility.app.service.NacosMetadataService: debug
+
+dubbo:
+  application:
+    name: ${spring.application.name}
+    register-mode: instance
+  protocol:
+    name: dubbo
+    port: ${DUBBO_PORT:20891}
+  registry:
+    address: ${DUBBO_REGISTRY_ADDRESS:nacos://127.0.0.1:8848}
+    parameters:
+      namespace: ${NACOS_NAMESPACE:public}
+      username: ${NACOS_USER:nacos}
+      password: ${NACOS_PASS:nacos}
+  consumer:
+    check: false
+    timeout: 10000
+    retries: 0
+    connections: 10
+    loadbalance: roundrobin
+    cluster: failfast
+    lazy: true
+
+mock:
+  rule:
+    url: ${MOCK_RULE_URL:http://localhost:8081}

@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS `mock_rule` (
+    `id`              BIGINT       NOT NULL AUTO_INCREMENT,
+    `project_id`      VARCHAR(64)  NOT NULL COMMENT '项目ID',
+    `name`            VARCHAR(255) NOT NULL COMMENT '规则名称',
+    `scene`           VARCHAR(128) NOT NULL COMMENT '场景',
+    `service_name`    VARCHAR(256) NOT NULL COMMENT '接口名',
+    `method_name`     VARCHAR(128) NOT NULL COMMENT '方法名',
+    `enable`          TINYINT(1)   NOT NULL DEFAULT 1 COMMENT '是否启用',
+    `response_body`   TEXT         DEFAULT NULL COMMENT '静态响应JSON',
+    `script_content`  TEXT         DEFAULT NULL COMMENT 'Groovy脚本',
+    `script_type`     VARCHAR(32)  DEFAULT 'groovy' COMMENT '脚本类型',
+    `delay_ms`        INT          DEFAULT 0 COMMENT '响应延迟毫秒',
+    `throw_exception` TINYINT(1)   DEFAULT 0 COMMENT '是否抛异常',
+    `tags`            VARCHAR(1000) DEFAULT NULL COMMENT '标签JSON数组',
+    `description`     VARCHAR(512)  DEFAULT NULL COMMENT '备注',
+    `create_user`     VARCHAR(64)  DEFAULT NULL COMMENT '创建人',
+    `update_user`     VARCHAR(64)  DEFAULT NULL COMMENT '更新人',
+    `create_time`     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `update_time`     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_scene_service_method` (`scene`, `service_name`, `method_name`),
+    KEY `idx_project_id` (`project_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Mock规则';

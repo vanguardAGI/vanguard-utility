@@ -1,0 +1,19 @@
+### 创建ConsumerGroup
+POST http://localhost:8096/openapi/mq/createConsumerGroup
+Content-Type: application/json
+
+{
+  "appName": "ConsumerGroup-Test",
+  "groupNameList": []
+}
+
+
+### 创建Topic
+POST http://localhost:8096/openapi/mq/createTopic
+Content-Type: application/json
+
+{
+  "topicName": "TopicName-Test",
+  "messageType": "NORMAL",
+  "siteTenantList": ["US","CA","DE"]
+}
